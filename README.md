@@ -5,9 +5,12 @@
 **بهینه‌ساز کلاسیک، فوق‌سبک و پایدار ویندوز ۱۰ و ۱۱ (نسخه ۶۴ بیتی قابل‌حمل)**  
 *Classic Matte Black & 18K Gold Windows 10/11 x64 Performance Monitor & Reversible Optimizer*
 
-[![Download Latest Release](https://img.shields.io/badge/Download-Ravan.exe%20(Portable)-D4AF37?style=for-the-badge&logo=windows)](https://github.com/ChilitoTools/Ravan/releases/latest)
-[![.NET 10](https://img.shields.io/badge/.NET-10.0%20LTS-13110E?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-D4AF37?style=for-the-badge)](LICENSE)
+[![Download Latest Release](https://img.shields.io/badge/Download-Ravan.exe%20(Portable)-D4AF37?style=for-the-badge&logo=windows&logoColor=080706&labelColor=13110E)](https://github.com/ChilitoTools/Ravan/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ChilitoTools/Ravan/total?style=for-the-badge&color=D4AF37&labelColor=13110E&label=Downloads)](https://github.com/ChilitoTools/Ravan/releases)
+[![Stars](https://img.shields.io/github/stars/ChilitoTools/Ravan?style=for-the-badge&color=F0D57B&labelColor=13110E)](https://github.com/ChilitoTools/Ravan/stargazers)
+[![CI](https://img.shields.io/github/actions/workflow/status/ChilitoTools/Ravan/ci.yml?branch=main&style=for-the-badge&label=CI&color=D4AF37&labelColor=13110E)](https://github.com/ChilitoTools/Ravan/actions/workflows/ci.yml)
+[![.NET 10](https://img.shields.io/badge/.NET-10.0%20LTS-13110E?style=for-the-badge&logo=dotnet&logoColor=D4AF37)](https://dotnet.microsoft.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-D4AF37?style=for-the-badge&labelColor=13110E)](LICENSE)
 
 [**دانلود مستقیم نسخه تک‌فایلی `Ravan.exe`**](https://github.com/ChilitoTools/Ravan/releases/latest) · [**گزارش مشکل / پیشنهاد**](https://github.com/ChilitoTools/Ravan/issues) · [**حمایت از ما (⭐ Star)**](https://github.com/ChilitoTools/Ravan)
 
