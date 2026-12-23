@@ -1,0 +1,166 @@
+﻿<UserControl x:Class="Ravan.App.Views.WindowsOptimizationView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Backup, Restore Point & Master Rollback Banner -->
+            <Border Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock Text="SAFETY CHECKPOINT &amp; REVERSIBLE OPTIMIZATION BACKUP" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Text="{Binding TweakFeedbackText}" FontSize="12" Margin="0,4,10,0" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <WrapPanel Grid.Column="1" VerticalAlignment="Center">
+                        <Button Content="🛡 Create System Restore Point" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Command="{Binding CreateRestorePointCommand}" Margin="0,2,8,2" />
+                        <Button Content="↩ Rollback All Backed-Up Tweaks" Style="{StaticResource DangerButtonStyle}" Padding="12,6" Command="{Binding RequestRestoreAllTweaksConfirmCommand}" Margin="0,2,0,2" />
+                    </WrapPanel>
+                </Grid>
+            </Border>
+
+            <!-- Storage Overview & Temporary File Analysis -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="1.4*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="STORAGE OVERVIEW" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding FixedDrives}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource BgSecondaryBrush}" BorderBrush="{DynamicResource BorderDefaultBrush}" BorderThickness="1" CornerRadius="7" Padding="10,7" Margin="0,0,0,6">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,4">
+                                                <TextBlock Text="{Binding Name}" Style="{StaticResource TelemetryMonoTextStyle}" FontWeight="Bold" />
+                                                <TextBlock Text="{Binding DisplayText}" HorizontalAlignment="Right" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            </Grid>
+                                            <ProgressBar Minimum="0" Maximum="100" Value="{Binding UsedPercent, Mode=OneWay}" Height="4" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="TEMPORARY FILE CLEANUP &amp; BREAKDOWN" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <CheckBox Content="Shader Caches (DX/NVIDIA/AMD)" IsChecked="{Binding TweakCleanupShaders}" Margin="0,2,12,2" />
+                            <CheckBox Content="Windows Update &amp; Prefetch" IsChecked="{Binding TweakCleanupWinUpdatePrefetch}" Margin="0,2,12,2" />
+                            <CheckBox Content="Recycle Bin" IsChecked="{Binding TweakCleanupRecycleBin}" Margin="0,2,12,2" />
+                            <Button Content="Run Safe Cleanup" Style="{StaticResource PrimaryButtonStyle}" Padding="11,5" Command="{Binding RunDeepCleanupCommand}" />
+                        </WrapPanel>
+                        <DataGrid ItemsSource="{Binding CleanupBreakdown}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="145" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Category" Binding="{Binding CategoryFa}" Width="240" />
+                                <DataGridTextColumn Header="Files" Binding="{Binding FilesDeleted}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="80" />
+                                <DataGridTextColumn Header="Freed (Bytes)" Binding="{Binding FreedBytes, StringFormat=N0}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Startup Management + Unwanted Services -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="CURRENT-USER STARTUP MANAGEMENT (EXACT BACKUP)" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Disable Selected" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" Command="{Binding DisableSelectedStartupCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore Selected" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding RestoreSelectedStartupCommand}" Margin="0,2,6,2" />
+                            <Button Content="Windows Startup Settings" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding OpenWindowsStartupSettingsCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <DataGrid ItemsSource="{Binding StartupEntries}" SelectedItem="{Binding SelectedStartupEntry}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="200" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Name" Binding="{Binding Name}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="135" />
+                                <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="On" Binding="{Binding IsEnabled, Mode=OneWay}" Width="40" />
+                                <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="OK" Binding="{Binding IsSupportedByRavan, Mode=OneWay}" Width="40" />
+                                <DataGridTextColumn Header="Command" Binding="{Binding RawCommandAndArguments}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="SUPPORTED WINDOWS SERVICES CONTROL" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Disable Selected" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" Command="{Binding DisableSelectedServicesCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore Services" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding RestoreServicesCommand}" Margin="0,2,6,2" />
+                            <Button Content="Refresh" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding RefreshServicesCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <DataGrid ItemsSource="{Binding UnwantedServices}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" MaxHeight="200" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="✓" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="40" />
+                                <DataGridTextColumn Header="Service" Binding="{Binding ServiceName}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="130" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="75" />
+                                <DataGridTextColumn Header="Description" Binding="{Binding DescriptionFa}" IsReadOnly="True" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Privacy Hardening, Windows Settings & Bloatware Removal -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="PRIVACY, TELEMETRY &amp; WINDOWS SETTINGS" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Disable Copilot &amp; Recall Snapshots" IsChecked="{Binding PrivDisableCopilotRecall}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Disable Bing Search &amp; Silent Suggested Apps" IsChecked="{Binding PrivDisableBingSuggest}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Disable Advertising ID &amp; Activity History" IsChecked="{Binding PrivDisableAdActivity}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Mouse 1:1 Raw Input + Audio Ducking Off" IsChecked="{Binding TweakRawMouse}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="VisualFX Best Performance + Game Mode/HAGS" IsChecked="{Binding TweakVisualEffects}" />
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="Apply Privacy Suite" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5.5" Command="{Binding ApplyPrivacySuiteCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore Privacy" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding RestorePrivacySuiteCommand}" Margin="0,2,8,2" />
+                            <Button Content="Apply Win/Control" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding ApplyWinAndControlTweaksCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore Win" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding RestoreWinAndControlTweaksCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="REVERSIBLE APPX DEBLOAT &amp; WINDOWS UPDATE POLICY" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="Scan Appx Bloat" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" Command="{Binding ScanAppxBloatCommand}" Margin="0,2,6,2" />
+                            <Button Content="Remove Checked" Style="{StaticResource DangerButtonStyle}" Padding="10,5" Command="{Binding RemoveAppxBloatCommand}" Margin="0,2,6,2" />
+                            <Button Content="Pause Update" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding PauseWindowsUpdateCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore Update" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding RestoreWindowsUpdateCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <DataGrid ItemsSource="{Binding AppxBloatItems}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" MaxHeight="195" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="✓" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="40" />
+                                <DataGridTextColumn Header="Appx Package" Binding="{Binding PackageName}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="180" />
+                                <DataGridTextColumn Header="Description" Binding="{Binding FriendlyFa}" IsReadOnly="True" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

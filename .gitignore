@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+publish/
+TestResults/
+.vs/
+*.user
+*.suo
+*.dmp
+*.log
+*.cache

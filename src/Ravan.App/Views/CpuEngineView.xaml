@@ -1,0 +1,164 @@
+<UserControl x:Class="Ravan.App.Views.CpuEngineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:comp="clr-namespace:Ravan.App.Components"
+             xmlns:controls="clr-namespace:Ravan.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Top KPI Summary Row -->
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <comp:MetricCard Label="TOTAL UTILIZATION" ValueText="{Binding CpuGaugeTitle}" Subtitle="{Binding CpuTopologySummaryText}" AccentBrush="{DynamicResource AccentPrimaryBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="FREQUENCY &amp; THERMAL" ValueText="{Binding CpuFrequencyText}" Subtitle="{Binding CpuTemperatureText}" AccentBrush="{DynamicResource SuccessBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="KERNEL TIMER RESOLUTION" ValueText="{Binding TimerResolutionText}" Subtitle="Dynamic Windows 11 clock or session lock" AccentBrush="{DynamicResource AccentSecondaryBrush}" />
+            </UniformGrid>
+
+            <!-- Guided System Contention Analysis & 6-Pillar Stability Verification -->
+            <Border Style="{StaticResource ObsidianHeroCardStyle}" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.45*" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="GUIDED PERFORMANCE ASSISTANT" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Text="{Binding AnalysisHeadline}" FontSize="15" FontWeight="Bold" Margin="0,4,0,4" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding AnalysisSummary}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                        <ProgressBar Margin="0,8,0,0" Minimum="0" Maximum="100" Value="{Binding AnalysisProgressPercent, Mode=OneWay}" Visibility="{Binding IsAnalyzing, Converter={StaticResource BoolToVis}}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                        <WrapPanel HorizontalAlignment="Right">
+                            <ComboBox Width="62" FlowDirection="LeftToRight" ItemsSource="{Binding DurationChoices}" SelectedItem="{Binding SelectedDurationSeconds}" Margin="0,2,8,2" />
+                            <Button Content="{Binding Ui[AnalyzeSystem]}" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding AnalyzeSystemCommand}" Margin="0,2,6,2" />
+                            <Button Content="{Binding Ui[CancelAnalysis]}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CancelAnalysisCommand}" Margin="0,2,6,2" />
+                            <Button Content="Verify System Stability" Style="{StaticResource SecondaryButtonStyle}" BorderBrush="{DynamicResource AccentPrimaryBrush}" Command="{Binding VerifyStabilityCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <TextBlock Text="{Binding AnalysisStatusText}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,6,0,0" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Per-Core Live Telemetry Bars -->
+            <Border Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <TextBlock Text="PER-CORE UTILIZATION (NtQuerySystemInformation)" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" />
+                        <TextBlock HorizontalAlignment="Right" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}">
+                            <Run Text="{Binding LogicalProcessorCount, Mode=OneWay}" /><Run Text=" " /><Run Text="Logical Processors" />
+                        </TextBlock>
+                    </Grid>
+                    <ItemsControl ItemsSource="{Binding PerCoreBars}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource BgSecondaryBrush}" BorderBrush="{DynamicResource BorderDefaultBrush}" BorderThickness="1" CornerRadius="7" Padding="10,7" Margin="0,0,8,8">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="6" />
+                                        </Grid.RowDefinitions>
+                                        <Grid Grid.Row="0" Margin="0,0,0,5">
+                                            <TextBlock Text="{Binding Label}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <TextBlock Text="{Binding PercentDisplay}" HorizontalAlignment="Right" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11.5" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                                        </Grid>
+                                        <ProgressBar Grid.Row="1" Minimum="0" Maximum="100" Value="{Binding UtilizationPercent, Mode=OneWay}" Height="4" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Latency, Core Unparking & Power Plans -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="TIMER RESOLUTION &amp; CORE PARKING" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="⏱ Lock 0.50 ms" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Margin="0,2,6,2" Command="{Binding LockTimer05MsCommand}" />
+                            <Button Content="⏱ Lock 1.00 ms" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,6,2" Command="{Binding LockTimer10MsCommand}" />
+                            <Button Content="↩ Release Timer" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,0,2" Command="{Binding ReleaseTimerLockCommand}" />
+                        </WrapPanel>
+                        <WrapPanel>
+                            <Button Content="🚀 Unpark Cores (AC 100%)" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,6,2" Command="{Binding UnparkCpuCoresAcCommand}" />
+                            <Button Content="↩ Restore Core Parking" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,0,2" Command="{Binding RestoreCoreParkingCommand}" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="POWER PLAN &amp; TURBO FREQUENCY" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <Button Content="{Binding Ui[BoostCpuFreqBtn]}" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Margin="0,2,6,2" Command="{Binding BoostCpuFrequencyCommand}" />
+                            <Button Content="❄ Cool 99% Cap Plan" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,6,2" Command="{Binding ApplyThermalCoolPlanCommand}" />
+                            <Button Content="{Binding Ui[RestoreCpuFreqBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,0,2" Command="{Binding RestoreCpuFrequencyCommand}" />
+                        </WrapPanel>
+                        <TextBlock Text="Performance History Chart" Style="{StaticResource CaptionLabelStyle}" Margin="0,4,0,4" />
+                        <controls:TelemetryChart Height="56" FlowDirection="LeftToRight" Values="{Binding CpuSeries}" LineBrush="{StaticResource CpuLineBrush}" FillBrush="{StaticResource CpuFillBrush}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Job Object Hard Cap + Auto-Contention Hysteresis + Background Workload Scanner -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="EXPLICIT CPU CAP (WINDOWS JOB OBJECT)" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" />
+                        <TextBlock Text="{Binding JobCapTradeoffExplanation}" Margin="0,5,0,8" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*" /><ColumnDefinition Width="Auto" /></Grid.ColumnDefinitions>
+                            <TextBox Style="{StaticResource LtrTextBoxStyle}" Text="{Binding JobLaunchPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <Button Grid.Column="1" Content="Browse..." Margin="6,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding BrowseJobExecutableCommand}" />
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="Hard Ceiling:" VerticalAlignment="Center" FontSize="11.5" Margin="0,0,8,0" />
+                            <Slider Width="150" FlowDirection="LeftToRight" Minimum="1" Maximum="95" Value="{Binding JobCapPercent}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding JobCapPercent, StringFormat='{}{0}%'}" Style="{StaticResource TelemetryMonoTextStyle}" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        </StackPanel>
+                        <WrapPanel>
+                            <Button Content="Launch with CPU Cap" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5" Command="{Binding LaunchWithJobCapCommand}" Margin="0,2,6,2" />
+                            <Button Content="Update Selected Cap %" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding UpdateSelectedJobCapCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="AUTO-CONTENTION HYSTERESIS &amp; BACKGROUND WORKLOADS" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" />
+                        <CheckBox Content="Auto lower eligible background priority on sustained CPU contention" IsChecked="{Binding AutoContentionEnabled}" Margin="0,6,0,8" />
+                        <UniformGrid Columns="3" Rows="2" Margin="0,0,0,8">
+                            <StackPanel Margin="0,0,6,4"><TextBlock Text="Start Sys %" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding SysStartThreshold}" /></StackPanel>
+                            <StackPanel Margin="0,0,6,4"><TextBlock Text="Start App %" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding ProcStartThreshold}" /></StackPanel>
+                            <StackPanel Margin="0,0,0,4"><TextBlock Text="Start (s)" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding StartSustainedSec}" /></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Rec Sys %" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding SysRecoveryThreshold}" /></StackPanel>
+                            <StackPanel Margin="0,0,6,0"><TextBlock Text="Rec App %" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding ProcRecoveryThreshold}" /></StackPanel>
+                            <StackPanel><TextBlock Text="Rec (s)" FontSize="10.5" Foreground="{DynamicResource TextSecondaryBrush}" /><TextBox Padding="5,3" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding RecoverySustainedSec}" /></StackPanel>
+                        </UniformGrid>
+                        <WrapPanel>
+                            <Button Content="Save Thresholds" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding ApplyHysteresisSettingsCommand}" Margin="0,2,8,2" />
+                            <Button Content="{Binding Ui[ScanBloatBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding ScanBloatProcessesCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

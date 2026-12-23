@@ -1,0 +1,206 @@
+<Window x:Class="Ravan.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:comp="clr-namespace:Ravan.App.Components"
+        xmlns:views="clr-namespace:Ravan.App.Views"
+        Title="روان — بهینه‌ساز کلاسیک ویندوز"
+        Width="1380"
+        Height="900"
+        MinWidth="1024"
+        MinHeight="700"
+        WindowStyle="None"
+        ResizeMode="CanResizeWithGrip"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowCanvasBrush}"
+        Foreground="{DynamicResource TextPrimaryBrush}"
+        FontFamily="{DynamicResource UiFontFamily}"
+        KeyboardNavigation.TabNavigation="Cycle"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True">
+
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="48"
+                      CornerRadius="8"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False" />
+    </WindowChrome.WindowChrome>
+
+    <!-- FlowDirection ONLY on inner Root Grid (never on Window) to avoid Win32 WS_EX_LAYOUTRTL bitmap mirroring -->
+    <Grid x:Name="RootLayoutGrid"
+          ClipToBounds="True"
+          Background="{DynamicResource WindowCanvasBrush}"
+          TextElement.Foreground="{DynamicResource TextPrimaryBrush}"
+          FlowDirection="{Binding WindowFlowDirection}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="50" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="34" />
+        </Grid.RowDefinitions>
+
+        <!-- Row 0: Classic Black & Gold Title Bar -->
+        <comp:CustomTitleBar Grid.Row="0" />
+
+        <!-- Row 1: Classic Architectural Horizontal Gold-Trimmed Navigation Ribbon -->
+        <Border Grid.Row="1"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderDefaultBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="18,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <ScrollViewer Grid.Column="0"
+                              HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollBarVisibility="Disabled">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsDashboardPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="0"
+                                     Content="Home" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsCpuPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="1"
+                                     Content="CPU &amp; Analysis" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsMemoryPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="2"
+                                     Content="RAM Memory" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsProcessPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="3"
+                                     Content="Processes" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsStartupErrorsPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="7"
+                                     Content="Startup &amp; Errors" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsGamingPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="4"
+                                     Content="Gaming &amp; GPU" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsOptimizationPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="5"
+                                     Content="Windows Tools" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsNetworkSettingsPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="6"
+                                     Content="Network &amp; Settings" />
+                        <RadioButton GroupName="ClassicTopNav"
+                                     Style="{StaticResource ClassicTopNavTabStyle}"
+                                     IsChecked="{Binding IsAboutSupportPage, Mode=OneWay}"
+                                     Command="{Binding SelectPageCommand}"
+                                     CommandParameter="8"
+                                     Content="About &amp; Support" />
+                    </StackPanel>
+                </ScrollViewer>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                    <Button Content="{Binding Ui[RunAsAdminBtn]}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                            Foreground="{DynamicResource AccentSecondaryBrush}"
+                            Padding="10,4.5"
+                            FontSize="11.2"
+                            Margin="0,0,8,0"
+                            Command="{Binding RelaunchAsAdminCommand}"
+                            Visibility="{Binding IsNotRunningAsAdmin, Converter={StaticResource BoolToVis}}" />
+                    <Button Content="{Binding Ui[StopAndRestore]}"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            BorderBrush="{DynamicResource BorderDefaultBrush}"
+                            Foreground="{DynamicResource TextSecondaryBrush}"
+                            Padding="10,4.5"
+                            FontSize="11.2"
+                            Command="{Binding StopRulesAndRestoreCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Row 2: Open Classic Luxury Content Stage -->
+        <Grid x:Name="PageContentHost" Grid.Row="2" Margin="{DynamicResource PageMarginThickness}">
+            <views:SimpleFocusView Visibility="{Binding IsSimpleMode, Converter={StaticResource BoolToVis}}" />
+
+            <Grid Visibility="{Binding IsAdvancedMode, Converter={StaticResource BoolToVis}}">
+                <views:DashboardView Visibility="{Binding IsDashboardPage, Converter={StaticResource BoolToVis}}" />
+                <views:CpuEngineView Visibility="{Binding IsCpuPage, Converter={StaticResource BoolToVis}}" />
+                <views:MemoryEngineView Visibility="{Binding IsMemoryPage, Converter={StaticResource BoolToVis}}" />
+                <views:ProcessManagerView Visibility="{Binding IsProcessPage, Converter={StaticResource BoolToVis}}" />
+                <views:GamingModeView Visibility="{Binding IsGamingPage, Converter={StaticResource BoolToVis}}" />
+                <views:WindowsOptimizationView Visibility="{Binding IsOptimizationPage, Converter={StaticResource BoolToVis}}" />
+                <views:NetworkSettingsView Visibility="{Binding IsNetworkSettingsPage, Converter={StaticResource BoolToVis}}" />
+                <views:StartupAndErrorsView Visibility="{Binding IsStartupErrorsPage, Converter={StaticResource BoolToVis}}" />
+                <views:AboutSupportView Visibility="{Binding IsAboutSupportPage, Converter={StaticResource BoolToVis}}" />
+            </Grid>
+        </Grid>
+
+        <!-- Row 3: Slim Classic Black & Gold Footer -->
+        <Border Grid.Row="3"
+                Background="{DynamicResource TitleBarBrush}"
+                BorderBrush="{DynamicResource BorderDefaultBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="22,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="6" Height="6" Fill="{DynamicResource AccentPrimaryBrush}" Margin="0,0,7,0" />
+                    <TextBlock FontFamily="{DynamicResource UiFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.2" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,14,0">
+                        <Run Text="UPTIME" /><Run Text=" " /><Run Text="{Binding SystemUptimeText, Mode=OneWay}" FlowDirection="LeftToRight" />
+                    </TextBlock>
+                    <TextBlock FontFamily="{DynamicResource UiFontFamily}" Typography.NumeralAlignment="Tabular" FontSize="11.2" VerticalAlignment="Center" Foreground="{DynamicResource AccentSecondaryBrush}">
+                        <Run Text="PROCS" /><Run Text=" " /><Run Text="{Binding ProcessCount, Mode=OneWay}" FlowDirection="LeftToRight" />
+                    </TextBlock>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           Text="{Binding ControlFeedbackText}"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Center"
+                           FontSize="11.4"
+                           Margin="16,0"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis" />
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <comp:ProfileSelector Margin="0,0,12,0" />
+                    <TextBlock Text="ELEVATED ADMIN" FontFamily="{DynamicResource UiFontFamily}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Foreground="{DynamicResource AccentSecondaryBrush}" Visibility="{Binding IsRunningAsAdmin, Converter={StaticResource BoolToVis}}" />
+                    <TextBlock Text="STANDARD USER (READ-ONLY SAFE)" FontFamily="{DynamicResource UiFontFamily}" FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" Visibility="{Binding IsNotRunningAsAdmin, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Global Floating Notification Toast & Center Drawer -->
+        <comp:NotificationToast Grid.Row="2" />
+
+        <!-- Global Command Palette (Ctrl+K) -->
+        <comp:CommandPalette Grid.Row="0" Grid.RowSpan="4" />
+
+        <!-- Global Confirmation Preview Modal Dialog -->
+        <comp:ConfirmDialog Grid.Row="0" Grid.RowSpan="4" />
+    </Grid>
+</Window>

@@ -1,0 +1,85 @@
+<UserControl x:Class="Ravan.App.Components.NotificationToast"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <!-- Floating Latest Toast (bottom-right / end) -->
+        <Border HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Margin="0,0,18,16"
+                MaxWidth="380"
+                Background="{DynamicResource CardSurfaceBrush}"
+                BorderBrush="{Binding LatestToast.AccentBrush, FallbackValue='#D4AF37'}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="12,10"
+                Visibility="{Binding HasActiveToast, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="4" />
+                    <ColumnDefinition Width="10" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{Binding LatestToast.AccentBrush, FallbackValue='#D4AF37'}" CornerRadius="2" />
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="{Binding LatestToast.Title}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <TextBlock Text="{Binding LatestToast.Message}" FontSize="11.2" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,2,0,0" />
+                </StackPanel>
+                <Button Grid.Column="3"
+                        Content="✕"
+                        Style="{StaticResource ChromeCaptionButtonStyle}"
+                        Width="24"
+                        Height="24"
+                        VerticalAlignment="Top"
+                        Command="{Binding DismissToastCommand}" />
+            </Grid>
+        </Border>
+
+        <!-- Notification Center Drawer -->
+        <Border HorizontalAlignment="Right"
+                VerticalAlignment="Stretch"
+                Width="340"
+                Margin="0,0,0,0"
+                Background="{DynamicResource BgSecondaryBrush}"
+                BorderBrush="{DynamicResource BorderDefaultBrush}"
+                BorderThickness="1,0,0,0"
+                Padding="14"
+                Visibility="{Binding IsNotificationDrawerOpen, Converter={StaticResource BoolToVis}}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <TextBlock Text="Notification Center" FontSize="14" FontWeight="Bold" VerticalAlignment="Center" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Clear" Style="{StaticResource SecondaryButtonStyle}" Padding="8,3" FontSize="11" Margin="0,0,6,0" Command="{Binding ClearNotificationsCommand}" />
+                        <Button Content="✕" Style="{StaticResource ChromeCaptionButtonStyle}" Width="26" Height="26" Command="{Binding ToggleNotificationDrawerCommand}" />
+                    </StackPanel>
+                </Grid>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Notifications}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="{DynamicResource CardSurfaceBrush}"
+                                        BorderBrush="{DynamicResource BorderDefaultBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="7"
+                                        Padding="10,8"
+                                        Margin="0,0,0,8">
+                                    <StackPanel>
+                                        <Grid>
+                                            <TextBlock Text="{Binding Title}" FontSize="11.8" FontWeight="SemiBold" Foreground="{Binding AccentBrush}" />
+                                            <TextBlock Text="{Binding TimestampLocal}" HorizontalAlignment="Right" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="10" Foreground="{DynamicResource TextSecondaryBrush}" />
+                                        </Grid>
+                                        <TextBlock Text="{Binding Message}" FontSize="11.2" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

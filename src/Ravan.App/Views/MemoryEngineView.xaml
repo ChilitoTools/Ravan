@@ -1,0 +1,101 @@
+<UserControl x:Class="Ravan.App.Views.MemoryEngineView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:comp="clr-namespace:Ravan.App.Components"
+             xmlns:controls="clr-namespace:Ravan.App.Controls">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Real-Time Memory Composition Cards (No Fabricated Free-RAM Gains) -->
+        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,12">
+            <comp:MetricCard Label="USED PHYSICAL RAM" ValueText="{Binding UsedRamText}" Subtitle="{Binding RamUsedSubtitleText}" AccentBrush="{DynamicResource AccentPrimaryBrush}" Margin="0,0,10,0" />
+            <comp:MetricCard Label="AVAILABLE PHYSICAL" ValueText="{Binding AvailableRamText}" Subtitle="{Binding TotalRamSubtitleText}" AccentBrush="{DynamicResource SuccessBrush}" Margin="0,0,10,0" />
+            <comp:MetricCard Label="OS SYSTEM CACHE" ValueText="{Binding CachedRamText}" Subtitle="File &amp; kernel cache (SystemCache)" AccentBrush="{DynamicResource WarningBrush}" Margin="0,0,10,0" />
+            <comp:MetricCard Label="COMMITTED MEMORY" ValueText="{Binding CommitChargeText}" Subtitle="{Binding CommitLimitSubtitleText}" AccentBrush="{DynamicResource AccentSecondaryBrush}" />
+        </UniformGrid>
+
+        <!-- Sustained Memory Pressure Analysis + Memory Compression -->
+        <Border Grid.Row="1" Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.5*" />
+                    <ColumnDefinition Width="14" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="SUSTAINED MEMORY PRESSURE DIAGNOSIS" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                    <TextBlock Text="{Binding MemoryDiagnosisHeadline}" FontSize="14" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding MemoryDiagnosisExplanation}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,3,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedProcessMemoryTrendText}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,5,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+                <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding MemoryCompressionStatusText}" FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,8" />
+                    <WrapPanel>
+                        <Button Content="Smart Free RAM" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Command="{Binding FreeRamAndCpuCommand}" Margin="0,2,8,2" />
+                        <Button Content="Toggle Memory Compression" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding ToggleMemoryCompressionCommand}" Margin="0,2,8,2" />
+                        <Button Content="SvcHost Merge Tweaks" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding ApplyRamSvchostMergeCommand}" Margin="0,2,0,2" />
+                    </WrapPanel>
+                    <CheckBox Content="Auto RAM &amp; Bloat Guard (Keeps RAM Low Every 45s)"
+                              IsChecked="{Binding AutoRamGuardEnabled}"
+                              Margin="0,8,0,0"
+                              FontSize="11.5" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Snapshot Comparison & Graceful Close Bar -->
+        <Border Grid.Row="2" Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12" Padding="12,10">
+            <Grid>
+                <WrapPanel VerticalAlignment="Center">
+                    <Button Content="Capture Baseline Snapshot" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Command="{Binding CaptureMemorySnapshotCommand}" Margin="0,2,8,2" />
+                    <Button Content="Compare with Current" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Command="{Binding CompareMemorySnapshotCommand}" Margin="0,2,8,2" />
+                    <Button Content="Graceful Close Selected (Preview)" Style="{StaticResource DangerButtonStyle}" Padding="11,6" Command="{Binding RequestGracefulCloseConfirmCommand}" Margin="0,2,12,2" />
+                    <TextBlock Text="{Binding SnapshotComparisonSummaryText}" VerticalAlignment="Center" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </WrapPanel>
+            </Grid>
+        </Border>
+
+        <!-- Snapshot Delta + Process Memory Table -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="SNAPSHOT FOOTPRINT COMPARISON" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,6" />
+                    <DataGrid Grid.Row="1" ItemsSource="{Binding SnapshotDeltas}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="150" />
+                            <DataGridTextColumn Header="PID" Binding="{Binding Pid}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="65" />
+                            <DataGridTextColumn Header="Private Δ" Binding="{Binding PrivateBytesDelta, StringFormat='+{0:N0};-{0:N0};0'}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="105" />
+                            <DataGridTextColumn Header="WS Δ" Binding="{Binding WorkingSetDelta, StringFormat='+{0:N0};-{0:N0};0'}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="105" />
+                            <DataGridTextColumn Header="Trend" Binding="{Binding StatusNote}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}" Padding="10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Text="REAL-TIME RAM &amp; COMMIT CHART" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,6" />
+                    <controls:TelemetryChart Grid.Row="1" FlowDirection="LeftToRight" Values="{Binding RamSeries}" SecondaryValues="{Binding CommitSeries}" LineBrush="{StaticResource RamLineBrush}" FillBrush="{StaticResource RamFillBrush}" SecondaryLineBrush="{StaticResource CommitLineBrush}" />
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

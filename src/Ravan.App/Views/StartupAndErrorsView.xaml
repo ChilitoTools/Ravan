@@ -1,0 +1,263 @@
+<UserControl x:Class="Ravan.App.Views.StartupAndErrorsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Top Segmented Switcher: All Auto-Start Programs vs Windows System Errors -->
+        <Border Grid.Row="0" Style="{StaticResource ObsidianCardStyle}" Padding="12,10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <RadioButton GroupName="StartupErrTabs"
+                                 Style="{StaticResource ProfileSegmentStyle}"
+                                 Padding="14,7"
+                                 FontSize="12.5"
+                                 Margin="0,0,8,0"
+                                 IsChecked="{Binding IsStartupSubTabSelected, Mode=OneWay}"
+                                 Command="{Binding SelectStartupSubTabCommand}"
+                                 Content="🚀 All Startup Programs (Auto-Start)" />
+                    <RadioButton GroupName="StartupErrTabs"
+                                 Style="{StaticResource ProfileSegmentStyle}"
+                                 Padding="14,7"
+                                 FontSize="12.5"
+                                 IsChecked="{Binding IsErrorsSubTabSelected, Mode=OneWay}"
+                                 Command="{Binding SelectErrorsSubTabCommand}"
+                                 Content="🩺 Windows System Errors &amp; Crashes" />
+                </StackPanel>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Windows Startup Settings"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="11,6"
+                            Margin="0,0,8,0"
+                            Visibility="{Binding IsStartupSubTabSelected, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding OpenWindowsStartupSettingsCommand}" />
+                    <Button Content="🩺 Windows Image Health Check (DISM /CheckHealth)"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Padding="11,6"
+                            Visibility="{Binding IsErrorsSubTabSelected, Converter={StaticResource BoolToVis}}"
+                            Command="{Binding QuickRepairCommand}"
+                            CommandParameter="dism_check" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ==================== SUB-VIEW 1: UNIVERSAL AUTO-START MANAGER ==================== -->
+        <Grid Grid.Row="1" Visibility="{Binding IsStartupSubTabSelected, Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Style="{StaticResource ObsidianHeroCardStyle}" Padding="14,12" Margin="0,0,0,12">
+                <StackPanel>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="240" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                            <TextBlock Text="COMPLETE WINDOWS AUTO-START &amp; BOOT MANAGER"
+                                       Style="{StaticResource CaptionLabelStyle}"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            <TextBlock Text="{Binding UniversalStartupSummaryText}"
+                                       FontSize="12.5"
+                                       Margin="0,4,0,0"
+                                       TextWrapping="Wrap"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" />
+                        </StackPanel>
+
+                        <Grid Grid.Column="1" Height="32" VerticalAlignment="Center" Margin="0,0,8,0">
+                            <TextBox Height="32"
+                                     VerticalAlignment="Center"
+                                     Text="{Binding UniversalStartupSearchText, UpdateSourceTrigger=PropertyChanged}"
+                                     ToolTip="Search startup programs" />
+                            <TextBlock Text="Search startup programs…"
+                                       IsHitTestVisible="False"
+                                       VerticalAlignment="Center"
+                                       Margin="10,0"
+                                       FontSize="11.2"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       Opacity="0.68">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding UniversalStartupSearchText}" Value="">
+                                                <Setter Property="Visibility" Value="Visible" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+
+                        <Button Grid.Column="2"
+                                Content="Scan All Startup Apps"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="14,7"
+                                VerticalAlignment="Center"
+                                Command="{Binding RefreshUniversalStartupCommand}" />
+                    </Grid>
+
+                    <!-- Category Quick Filters -->
+                    <WrapPanel>
+                        <Button Content="All Items" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,6,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="0" />
+                        <Button Content="Enabled Only" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,6,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="1" />
+                        <Button Content="Disabled Only" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,6,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="2" />
+                        <Button Content="Apps &amp; Store (Registry/UWP)" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,6,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="3" />
+                        <Button Content="Scheduled Tasks" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,6,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="4" />
+                        <Button Content="Boot Services" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4.5" FontSize="11.5" Margin="0,2,0,2" Command="{Binding FilterStartupModeCommand}" CommandParameter="5" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource ObsidianCardStyle}" Padding="0">
+                <DataGrid ItemsSource="{Binding FilteredUniversalStartupItems}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="Action" Width="130">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="{Binding ToggleButtonFa}"
+                                            Style="{StaticResource SecondaryButtonStyle}"
+                                            BorderBrush="{DynamicResource AccentPrimaryBrush}"
+                                            Padding="9,3.5"
+                                            FontSize="11.5"
+                                            Margin="6,2"
+                                            Command="{Binding DataContext.ToggleUniversalStartupItemCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}"
+                                                EditingElementStyle="{StaticResource GridCheckBoxStyle}"
+                                                Header="On"
+                                                Binding="{Binding IsEnabled, Mode=OneWay}"
+                                                Width="52" />
+                        <DataGridTextColumn Header="Program / Service Name"
+                                            Binding="{Binding FriendlyName}"
+                                            ElementStyle="{StaticResource LtrCellTextStyle}"
+                                            Width="230" />
+                        <DataGridTextColumn Header="Status"
+                                            Binding="{Binding StatusFa}"
+                                            Width="165" />
+                        <DataGridTextColumn Header="Startup Location"
+                                            Binding="{Binding CategoryFa}"
+                                            Width="185" />
+                        <DataGridTextColumn Header="Safety Guidance"
+                                            Binding="{Binding SafetyNoteFa}"
+                                            Width="230" />
+                        <DataGridTextColumn Header="Command / Path"
+                                            Binding="{Binding CommandOrPath}"
+                                            ElementStyle="{StaticResource LtrCellTextStyle}"
+                                            Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+
+        <!-- ==================== SUB-VIEW 2: SYSTEM ERROR & CRASH INSPECTOR ==================== -->
+        <Grid Grid.Row="1" Visibility="{Binding IsErrorsSubTabSelected, Converter={StaticResource BoolToVis}}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Style="{StaticResource ObsidianHeroCardStyle}" Padding="14,12" Margin="0,0,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="WINDOWS SYSTEM &amp; APPLICATION ERROR DIAGNOSTICS (LAST 7 DAYS)"
+                                   Style="{StaticResource CaptionLabelStyle}"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Text="{Binding SystemErrorsSummaryText}"
+                                   FontSize="12.5"
+                                   Margin="0,4,0,0"
+                                   TextWrapping="Wrap"
+                                   Foreground="{DynamicResource TextPrimaryBrush}" />
+                    </StackPanel>
+                    <Button Grid.Column="1"
+                            Content="Scan System Errors"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Padding="16,8"
+                            VerticalAlignment="Center"
+                            Command="{Binding ScanSystemErrorsCommand}" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Row="1" Style="{StaticResource ObsidianCardStyle}" Padding="0" Margin="0,0,0,12">
+                <DataGrid ItemsSource="{Binding SystemErrorRecords}"
+                          SelectedItem="{Binding SelectedSystemError}"
+                          AutoGenerateColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          BorderThickness="0">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Time"
+                                            Binding="{Binding TimestampLocalDisplay}"
+                                            ElementStyle="{StaticResource LtrCellTextStyle}"
+                                            Width="150" />
+                        <DataGridTextColumn Header="Severity"
+                                            Binding="{Binding SeverityFa}"
+                                            Width="95" />
+                        <DataGridTextColumn Header="App / Driver / Component"
+                                            Binding="{Binding AffectedTarget}"
+                                            ElementStyle="{StaticResource LtrCellTextStyle}"
+                                            Width="195" />
+                        <DataGridTextColumn Header="Plain Explanation"
+                                            Binding="{Binding PlainTitleFa}"
+                                            Width="310" />
+                        <DataGridTextColumn Header="Recommended Fix"
+                                            Binding="{Binding FixGuidanceFa}"
+                                            Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Selected Error Plain-Language Diagnosis & Raw Technical Details -->
+            <Border Grid.Row="2"
+                    Style="{StaticResource ObsidianCardStyle}"
+                    BorderBrush="{DynamicResource AccentSecondaryBrush}"
+                    Visibility="{Binding HasSelectedSystemError, Converter={StaticResource BoolToVis}}">
+                <StackPanel>
+                    <TextBlock Text="{Binding SelectedErrorPlainTitle}"
+                               FontSize="14"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentPrimaryBrush}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedErrorFixGuidance}"
+                               FontSize="12.5"
+                               Margin="0,5,0,6"
+                               Foreground="{DynamicResource SuccessBrush}"
+                               TextWrapping="Wrap" />
+                    <TextBlock Text="{Binding SelectedErrorRawDetails}"
+                               Style="{StaticResource TelemetryMonoTextStyle}"
+                               HorizontalAlignment="Stretch"
+                               FontSize="11.2"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

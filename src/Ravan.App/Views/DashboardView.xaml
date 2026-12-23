@@ -1,0 +1,223 @@
+﻿<UserControl x:Class="Ravan.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Ravan.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Grid MinHeight="690" MaxWidth="980" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,8,0,14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Classic Gold Status Crest & Headline -->
+            <StackPanel Grid.Row="0" HorizontalAlignment="Center" Margin="0,6,0,20">
+                <Border HorizontalAlignment="Center"
+                        Background="{DynamicResource BgSecondaryBrush}"
+                        BorderBrush="{DynamicResource HeroBorderBrush}"
+                        BorderThickness="1"
+                        CornerRadius="14"
+                        Padding="14,4">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="7" Height="7" Fill="{DynamicResource AccentSecondaryBrush}" Margin="0,0,7,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding SystemStatusLabel}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource AccentSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{Binding OneClickHeadline}"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           Margin="0,12,0,4"
+                           TextWrapping="Wrap" />
+
+                <TextBlock Text="All optimizations in one press — permanent, stable, and zero SSD strain"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center"
+                           FontSize="12.5"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+            </StackPanel>
+
+            <!-- CENTERPIECE: Sculpted 222px Circular Black & 18K Gold Medallion Optimize Button -->
+            <Grid Grid.Row="1" Width="260" Height="260" HorizontalAlignment="Center" Margin="0,0,0,18">
+                <!-- Decorative Outer Hairline Horology Frame -->
+                <Ellipse Stroke="{DynamicResource BorderDefaultBrush}"
+                         StrokeThickness="1"
+                         StrokeDashArray="3 3"
+                         IsHitTestVisible="False" />
+
+                <!-- Live 18K Gold Progress Arc around the Circular Button -->
+                <controls:RadialGauge Width="248"
+                                      Height="248"
+                                      Thickness="4.5"
+                                      Value="{Binding CircularDialRingValue}"
+                                      CenterTitle=""
+                                      CenterSubtitle=""
+                                      RingBrush="{DynamicResource AccentGradientBrush}"
+                                      TrackBrush="{DynamicResource GaugeTrackBrush}"
+                                      IsHitTestVisible="False" />
+
+                <Button Style="{StaticResource GoldCircularMedallionButtonStyle}"
+                        Command="{Binding MasterCircularOptimizeCommand}"
+                        AutomationProperties.Name="Master Circular Optimize"
+                        ToolTip="F6">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="14">
+                        <Path Data="M 13,2 L 4,14 H 11 L 9,22 L 20,10 H 13 Z"
+                              Fill="{DynamicResource AccentGradientBrush}"
+                              Width="28"
+                              Height="28"
+                              Stretch="Uniform"
+                              HorizontalAlignment="Center"
+                              Margin="0,0,0,8" />
+                        <TextBlock Text="{Binding CircularButtonMainTitle}"
+                                   FontSize="19"
+                                   FontWeight="Bold"
+                                   TextAlignment="Center"
+                                   Foreground="{DynamicResource AccentSecondaryBrush}" />
+                        <Border Height="1"
+                                Width="84"
+                                Background="{DynamicResource BorderDefaultBrush}"
+                                Margin="0,7,0,6" />
+                        <TextBlock Text="{Binding CircularButtonSubCaption}"
+                                   FontSize="11.2"
+                                   TextAlignment="Center"
+                                   MaxWidth="156"
+                                   TextWrapping="Wrap"
+                                   MaxHeight="34"
+                                   TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <!-- Permanent Stability Guard Toggle + Smart Open-App Shield Notice -->
+            <StackPanel Grid.Row="2"
+                        Orientation="Vertical"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,22">
+                <Border Background="{DynamicResource CardSurfaceBrush}"
+                        BorderBrush="{DynamicResource BorderDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="14,7"
+                        HorizontalAlignment="Center">
+                    <CheckBox Content="Permanent &amp; Stable Reduction Guard (Auto-maintains low RAM &amp; blocks bloat respawn)"
+                              IsChecked="{Binding AutoRamGuardEnabled}"
+                              FontSize="12"
+                              Foreground="{DynamicResource TextPrimaryBrush}" />
+                </Border>
+                <Border Background="{DynamicResource SuccessSubtleBrush}"
+                        BorderBrush="{DynamicResource BorderDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="12"
+                        Padding="12,4"
+                        Margin="0,8,0,0"
+                        HorizontalAlignment="Center">
+                    <TextBlock Text="Smart App Shield: Your open &amp; active applications are never closed"
+                               FontSize="11.3"
+                               FontWeight="Medium"
+                               Foreground="{DynamicResource AccentSecondaryBrush}"
+                               TextAlignment="Center" />
+                </Border>
+            </StackPanel>
+
+            <!-- 3 Classic Symmetrical Black & Gold Stat Pillars (Clicking any jumps to its dedicated page) -->
+            <UniformGrid Grid.Row="3" Columns="3" Width="960" HorizontalAlignment="Center" Margin="0,0,0,16">
+                <!-- RAM Pillar -->
+                <Button Style="{StaticResource QuickActionTileStyle}"
+                        Command="{Binding SelectPageCommand}"
+                        CommandParameter="2"
+                        Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:RadialGauge Grid.Column="0"
+                                              Width="68"
+                                              Height="68"
+                                              Thickness="6"
+                                              Value="{Binding RamUsedPercentNumeric}"
+                                              CenterTitle="{Binding RamUsedPercentText}"
+                                              CenterSubtitle="RAM"
+                                              RingBrush="{DynamicResource AccentPrimaryBrush}"
+                                              TrackBrush="{DynamicResource GaugeTrackBrush}"
+                                              TextBrush="{DynamicResource TextPrimaryBrush}"
+                                              SubTextBrush="{DynamicResource TextSecondaryBrush}" />
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="MEMORY" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            <TextBlock Text="{Binding AvailableRamText}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,1" />
+                            <TextBlock FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}">
+                                <Run Text="Free of " /><Run Text="{Binding TotalRamText, Mode=OneWay}" FlowDirection="LeftToRight" />
+                            </TextBlock>
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <!-- CPU Pillar -->
+                <Button Style="{StaticResource QuickActionTileStyle}"
+                        Command="{Binding SelectPageCommand}"
+                        CommandParameter="1"
+                        Margin="5,0,5,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <controls:RadialGauge Grid.Column="0"
+                                              Width="68"
+                                              Height="68"
+                                              Thickness="6"
+                                              Value="{Binding CpuPercentNumeric}"
+                                              CenterTitle="{Binding CpuGaugeTitle}"
+                                              CenterSubtitle="CPU"
+                                              RingBrush="{DynamicResource AccentSecondaryBrush}"
+                                              TrackBrush="{DynamicResource GaugeTrackBrush}"
+                                              TextBrush="{DynamicResource TextPrimaryBrush}"
+                                              SubTextBrush="{DynamicResource TextSecondaryBrush}" />
+                        <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                            <TextBlock Text="PROCESSOR" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                            <TextBlock Text="{Binding CpuFrequencyText}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="15.5" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,2,0,1" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Text="{Binding CpuTopologySummaryText}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </Grid>
+                </Button>
+
+                <!-- Active Processes & Stability Pillar -->
+                <Button Style="{StaticResource QuickActionTileStyle}"
+                        Command="{Binding SelectPageCommand}"
+                        CommandParameter="3"
+                        Margin="10,0,0,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="ACTIVE PROCESSES" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                        <TextBlock Text="{Binding ProcessCount}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,3,0,2" />
+                        <TextBlock Text="Click to inspect &amp; manage apps" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- Measured Before/After Result Frame (Appears cleanly after pressing the Circular Button) -->
+            <Border Grid.Row="4"
+                    Width="960"
+                    HorizontalAlignment="Center"
+                    Style="{StaticResource ObsidianHeroCardStyle}"
+                    Padding="18,14"
+                    Visibility="{Binding HasOneClickResult, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="{Binding OneClickResultText}"
+                           FontSize="12.2"
+                           LineHeight="21"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           TextWrapping="Wrap" />
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

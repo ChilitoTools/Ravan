@@ -1,0 +1,118 @@
+﻿<UserControl x:Class="Ravan.App.Views.GamingModeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:comp="clr-namespace:Ravan.App.Components">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Top Gaming Telemetry & Session Status -->
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <comp:MetricCard Label="GPU TELEMETRY" ValueText="{Binding GpuTelemetryText}" Subtitle="Real NVIDIA / PDH GPU load" AccentBrush="{DynamicResource AccentPrimaryBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="KERNEL TIMER" ValueText="{Binding TimerResolutionText}" Subtitle="0.50ms lock optional for games" AccentBrush="{DynamicResource AccentSecondaryBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="POWER &amp; PROFILE" ValueText="{Binding PowerStatusText}" Subtitle="{Binding GamingSessionStatusText}" AccentBrush="{DynamicResource SuccessBrush}" />
+            </UniformGrid>
+
+            <!-- Gaming Session + App / Companion Manager -->
+            <Border Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="GAMING PROFILE, WORKLOAD REDUCTION &amp; AUTO-RESTORATION" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,0,0,8" />
+                    <TextBlock Text="{Binding GamingSessionStatusText}" FontSize="12.5" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,8" />
+
+                    <WrapPanel Margin="0,0,0,8">
+                        <ComboBox Width="220" FlowDirection="LeftToRight" ItemsSource="{Binding RunningUserApps}" SelectedItem="{Binding SelectedPickerApp}" DisplayMemberPath="PickerDisplay" Margin="0,2,6,2" />
+                        <TextBox Width="170" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding CustomAppEntryInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,2,6,2" />
+                        <Button Content="{Binding Ui[BrowseExeBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5" Command="{Binding BrowsePickerExeCommand}" Margin="0,2,8,2" />
+                        <Button Content="{Binding Ui[AcceptGamingBtn]}" Style="{StaticResource PrimaryButtonStyle}" Padding="11,5.5" Margin="0,2,6,2" Command="{Binding AcceptAndActivateGamingCommand}" />
+                        <Button Content="{Binding Ui[AddAsGameBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Margin="0,2,6,2" Command="{Binding AddGameExeCommand}" />
+                        <Button Content="{Binding Ui[AddAsGamingBgBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Margin="0,2,6,2" Command="{Binding AddGamingBgCommand}" />
+                        <Button Content="{Binding Ui[SaveAndAcceptRuleBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Margin="0,2,0,2" Command="{Binding AddSavedRuleCommand}" />
+                    </WrapPanel>
+
+                    <CheckBox Style="{StaticResource FluentToggleStyle}" Content="{Binding Ui[ManualGamingCheck]}" IsChecked="{Binding ManualGamingSessionActive}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Game Registry Presets + GameHighPriority.reg + Adobe -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="REVERSIBLE GAMING REGISTRY &amp; BCD PRESETS" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,6" />
+                        <TextBlock Text="MMCSS Games (GPU Priority 8), Win32PrioritySeparation=0x26, GameDVR capture off, MenuShowDelay=0." FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <CheckBox Content="Include BCD boot timers (disabledynamictick, tscsyncpolicy)" IsChecked="{Binding TweakIncludeBcdTimers}" Margin="0,0,0,10" />
+                        <WrapPanel>
+                            <Button Content="Apply Registry &amp; BCD" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Command="{Binding ApplyRegBcdTweaksCommand}" Margin="0,2,8,2" />
+                            <Button Content="Restore Registry &amp; BCD" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Command="{Binding RestoreRegBcdTweaksCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="GAMEHIGHPRIORITY.REG &amp; ADOBE PROFILE" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,6" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <TextBox Width="210" Style="{StaticResource LtrTextBoxStyle}" Text="{Binding GameHighPriorityTargetInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="e.g. cs2.exe or Valorant-Win64-Shipping.exe" Margin="0,2,6,2" />
+                            <Button Content="Apply High Prio" Style="{StaticResource PrimaryButtonStyle}" Padding="10,5.5" Command="{Binding ApplyGameHighPrioRegCommand}" Margin="0,2,6,2" />
+                            <Button Content="Export .reg" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding ExportGameHighPrioRegFileCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <Button Content="Adobe High Performance + Cache Clean" HorizontalAlignment="Left" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding ApplyAdobeHighPerfCommand}" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- GPU Driver Tweaks & Built-In MSI Mode Tool V2 -->
+            <Border Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,12">
+                <StackPanel>
+                    <TextBlock Text="GPU DRIVER TWEAKS &amp; MSI MODE TOOL V2 (PCIe INTERRUPT AFFINITY)" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                    <WrapPanel Margin="0,0,0,8">
+                        <CheckBox Content="Max FPS Driver Profile (NVIDIA/AMD/Intel)" IsChecked="{Binding TweakGpuMaxFps}" Margin="0,2,14,2" />
+                        <CheckBox Content="Disable MPO (Fix DX12 Stutter)" IsChecked="{Binding TweakGpuDisableMpo}" Margin="0,2,14,2" />
+                        <CheckBox Content="HAGS (Hardware GPU Scheduling)" IsChecked="{Binding TweakGameModeHags}" Margin="0,2,0,2" />
+                    </WrapPanel>
+                    <WrapPanel Margin="0,0,0,10">
+                        <Button Content="Apply GPU Profile" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Command="{Binding ApplyGpuTweaksCommand}" Margin="0,2,8,2" />
+                        <Button Content="Restore GPU" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Command="{Binding RestoreGpuTweaksCommand}" Margin="0,2,12,2" />
+                        <Button Content="Auto-Optimize PCIe MSI Mode" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Command="{Binding AutoOptimizeMsiAllCommand}" Margin="0,2,8,2" />
+                        <Button Content="Toggle Selected MSI" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Command="{Binding ToggleSelectedMsiCommand}" Margin="0,2,6,2" />
+                        <Button Content="Set Priority High" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Command="{Binding SetSelectedMsiHighPrioCommand}" Margin="0,2,0,2" />
+                    </WrapPanel>
+                    <DataGrid ItemsSource="{Binding MsiPciDevices}" SelectedItem="{Binding SelectedMsiDevice}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="200" BorderThickness="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Class" Binding="{Binding DeviceClass}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="90" />
+                            <DataGridTextColumn Header="PCIe Hardware Device" Binding="{Binding DeviceName}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="290" />
+                            <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="MSI ON" Binding="{Binding MsiSupported, Mode=OneWay}" Width="65" />
+                            <DataGridTextColumn Header="Interrupt Priority" Binding="{Binding InterruptPriority}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="125" />
+                            <DataGridTextColumn Header="Registry PCI Instance" Binding="{Binding PciInstancePath}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- Active Session Leases & Auto-Restore Control -->
+            <Border Style="{StaticResource ObsidianCardStyle}">
+                <StackPanel>
+                    <TextBlock Text="ACTIVE SESSION-OWNED RULES &amp; AUTO-RESTORATION" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                    <DataGrid ItemsSource="{Binding ActiveChanges}" SelectedItem="{Binding SelectedActiveChange}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="160" BorderThickness="1">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Target" Binding="{Binding TargetDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="190" />
+                            <DataGridTextColumn Header="Trigger" Binding="{Binding TriggerDisplay}" Width="200" />
+                            <DataGridTextColumn Header="Started" Binding="{Binding StartedAtLocalDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="80" />
+                            <DataGridTextColumn Header="Effect" Binding="{Binding CurrentEffectDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="*" />
+                            <DataGridTemplateColumn Header="Undo" Width="90">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="{Binding DataContext.Ui[UndoRowButton], RelativeSource={RelativeSource AncestorType=Window}}" Padding="8,2" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding DataContext.UndoSelectedActiveChangeCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="{Binding}" />
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

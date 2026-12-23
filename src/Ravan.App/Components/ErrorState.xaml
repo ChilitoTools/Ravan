@@ -1,0 +1,21 @@
+<UserControl x:Class="Ravan.App.Components.ErrorState"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Background="{DynamicResource DangerBgBrush}"
+            BorderBrush="{DynamicResource CriticalBrush}"
+            BorderThickness="1"
+            CornerRadius="9"
+            Padding="14,10">
+        <StackPanel>
+            <TextBlock Text="{Binding Title, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       FontSize="12.5"
+                       FontWeight="Bold"
+                       Foreground="{DynamicResource CriticalBrush}" />
+            <TextBlock Text="{Binding Message, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                       FontSize="11.5"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       TextWrapping="Wrap"
+                       Margin="0,4,0,0" />
+        </StackPanel>
+    </Border>
+</UserControl>

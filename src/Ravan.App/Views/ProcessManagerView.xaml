@@ -1,0 +1,125 @@
+<UserControl x:Class="Ravan.App.Views.ProcessManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Background Bloatware & Heavy Idle Apps Cleaner -->
+        <Border Grid.Row="0" Style="{StaticResource ObsidianHeroCardStyle}" Margin="0,0,0,10">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <TextBlock Text="{Binding Ui[BoosterCardTitle]}" FontSize="13.5" FontWeight="Bold" Foreground="{DynamicResource AccentSecondaryBrush}" VerticalAlignment="Center" />
+                    <WrapPanel HorizontalAlignment="Right">
+                        <Button Content="Deep Process Reduction" Style="{StaticResource PrimaryButtonStyle}" Padding="12,6" Margin="0,2,6,2" Command="{Binding DeepLeanProcessesCommand}" />
+                        <Button Content="{Binding Ui[ScanBloatBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,6,2" Command="{Binding ScanBloatProcessesCommand}" />
+                        <Button Content="{Binding Ui[SelectHeavyAppsBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Margin="0,2,6,2" Command="{Binding SelectHeavyBackgroundBloatCommand}" />
+                        <Button Content="{Binding Ui[CloseBloatBtn]}" Style="{StaticResource DangerButtonStyle}" Padding="10,6" Margin="0,2,0,2" Command="{Binding CloseSelectedBloatCommand}" />
+                    </WrapPanel>
+                </Grid>
+                <TextBlock Text="{Binding BoosterResultText}" FontSize="11.5" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+                <DataGrid ItemsSource="{Binding BloatCandidates}" AutoGenerateColumns="False" CanUserAddRows="False" HeadersVisibility="Column" MaxHeight="135" Margin="0,8,0,0" BorderThickness="1" Visibility="{Binding HasBloatCandidates, Converter={StaticResource BoolToVis}}">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn ElementStyle="{StaticResource GridCheckBoxStyle}" EditingElementStyle="{StaticResource GridCheckBoxStyle}" Header="✓" Binding="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" Width="42" />
+                        <DataGridTextColumn Header="Process" Binding="{Binding ProcessName}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="170" />
+                        <DataGridTextColumn Header="PID" Binding="{Binding Pid}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="70" />
+                        <DataGridTextColumn Header="RAM" Binding="{Binding MemoryDisplay}" IsReadOnly="True" ElementStyle="{StaticResource LtrCellTextStyle}" Width="140" />
+                        <DataGridTextColumn Header="Category" Binding="{Binding CategoryFa}" IsReadOnly="True" Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+
+        <!-- Search & Safe Process Control Toolbar -->
+        <Border Grid.Row="1" Style="{StaticResource ObsidianCardStyle}" Margin="0,0,0,10">
+            <StackPanel>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="260" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Style="{StaticResource TelemetryMonoTextStyle}" FontSize="13.5" FontWeight="Bold" VerticalAlignment="Center">
+                        <Run Text="ACTIVE PROCESSES" /><Run Text=" (" /><Run Text="{Binding ProcessCount, Mode=OneWay}" /><Run Text=")" />
+                    </TextBlock>
+                    <Grid Grid.Column="2">
+                        <TextBox Style="{StaticResource LtrTextBoxStyle}" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding Ui[SearchPlaceholder]}" />
+                        <TextBlock Text="Search by name, PID, or path…"
+                                   IsHitTestVisible="False"
+                                   VerticalAlignment="Center"
+                                   Margin="10,0"
+                                   FontSize="11.2"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   Opacity="0.68">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding SearchText}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                    <Button Grid.Column="3" Content="{Binding Ui[ClearButton]}" Margin="6,0,0,0" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding ClearSearchCommand}" />
+                </Grid>
+                <WrapPanel>
+                    <ComboBox Width="60" FlowDirection="LeftToRight" ItemsSource="{Binding LeaseMinuteChoices}" SelectedItem="{Binding TemporaryLeaseMinutes}" Margin="0,2,8,2" VerticalContentAlignment="Center" />
+                    <Button Content="{Binding Ui[LowerPriorityBtn]}" Style="{StaticResource PrimaryButtonStyle}" Padding="11,5.5" Command="{Binding LowerSelectedPriorityCommand}" Margin="0,2,6,2" />
+                    <Button Content="Pin P-Cores + High I/O" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding PinSelectedProcessPCoresHighIoCommand}" Margin="0,2,6,2" />
+                    <Button Content="Reset Affinity" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding ResetSelectedProcessAffinityCommand}" Margin="0,2,6,2" />
+                    <Button Content="{Binding Ui[AddEligibleBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding AddSelectedToEligibleCommand}" Margin="0,2,6,2" />
+                    <Button Content="{Binding Ui[ExcludeBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding AddSelectedToExclusionsCommand}" Margin="0,2,6,2" />
+                    <Button Content="{Binding Ui[AttachCapBtn]}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding AttachJobCapToSelectedCommand}" Margin="0,2,6,2" />
+                    <Button Content="{Binding Ui[GracefulCloseBtn]}" Style="{StaticResource DangerButtonStyle}" Padding="10,5.5" Command="{Binding RequestGracefulCloseConfirmCommand}" Margin="0,2,0,2" />
+                </WrapPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Virtualized Sortable Process Table -->
+        <Border Grid.Row="2" Style="{StaticResource ObsidianCardStyle}" Padding="8">
+            <DataGrid ItemsSource="{Binding ProcessesView}"
+                      SelectedItem="{Binding SelectedProcess}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserSortColumns="True"
+                      SelectionMode="Single"
+                      HeadersVisibility="Column"
+                      BorderThickness="0"
+                      EnableRowVirtualization="True"
+                      VirtualizingPanel.IsVirtualizing="True"
+                      VirtualizingPanel.VirtualizationMode="Recycling">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColProcessName], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding ProcessName}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="ProcessName" Width="165" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColPid], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding Pid}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="Pid" Width="68" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColCpu], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding CpuDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="CpuSortKey" SortDirection="Descending" Width="80" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColWorkingSet], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding WorkingSetDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="WorkingSetSortKey" Width="105" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColPrivateBytes], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding PrivateBytesDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="PrivateBytesSortKey" Width="105" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColPriority], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding PriorityDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="PriorityDisplay" Width="105" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColRole], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding RoleBadge}" SortMemberPath="RoleBadge" Width="100" />
+                    <DataGridTextColumn Header="{Binding DataContext.Ui[ColPath], RelativeSource={RelativeSource AncestorType=Window}}" Binding="{Binding ExecutablePathDisplay}" ElementStyle="{StaticResource LtrCellTextStyle}" SortMemberPath="ExecutablePathDisplay" Width="*" />
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Process Details Inspector Footer -->
+        <Border Grid.Row="3" Style="{StaticResource ObsidianCardStyle}" Padding="12,8" Margin="0,10,0,0">
+            <Grid>
+                <TextBlock Style="{StaticResource TelemetryMonoTextStyle}" FontSize="11.2" Foreground="{DynamicResource TextSecondaryBrush}" TextTrimming="CharacterEllipsis">
+                    <Run Text="SELECTED: " FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" />
+                    <Run Text="{Binding SelectedProcess.ProcessName, Mode=OneWay, FallbackValue='(None)'}" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" />
+                    <Run Text="  |  PID: " /><Run Text="{Binding SelectedProcess.Pid, Mode=OneWay, FallbackValue='-'}" />
+                    <Run Text="  |  ROLE: " /><Run Text="{Binding SelectedProcess.RoleBadge, Mode=OneWay, FallbackValue='-'}" Foreground="{DynamicResource WarningBrush}" />
+                    <Run Text="  |  PATH: " /><Run Text="{Binding SelectedProcess.ExecutablePathDisplay, Mode=OneWay, FallbackValue='-'}" />
+                </TextBlock>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

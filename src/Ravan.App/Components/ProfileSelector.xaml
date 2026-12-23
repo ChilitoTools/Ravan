@@ -1,0 +1,23 @@
+<UserControl x:Class="Ravan.App.Components.ProfileSelector"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+        <RadioButton Content="{Binding Ui[ProfileEverydayBtn]}"
+                     GroupName="GlobalProfileSelector"
+                     Style="{StaticResource ProfileSegmentStyle}"
+                     IsChecked="{Binding IsEverydayProfileSelected, Mode=OneWay}"
+                     Command="{Binding SelectEverydayProfileCommand}"
+                     Margin="0,0,4,0" />
+        <RadioButton Content="{Binding Ui[ProfileGamingBtn]}"
+                     GroupName="GlobalProfileSelector"
+                     Style="{StaticResource ProfileSegmentStyle}"
+                     IsChecked="{Binding IsGamingProfileSelected, Mode=OneWay}"
+                     Command="{Binding SelectGamingProfileCommand}"
+                     Margin="0,0,4,0" />
+        <RadioButton Content="{Binding Ui[ProfileBatteryBtn]}"
+                     GroupName="GlobalProfileSelector"
+                     Style="{StaticResource ProfileSegmentStyle}"
+                     IsChecked="{Binding IsBatteryProfileSelected, Mode=OneWay}"
+                     Command="{Binding SelectBatteryProfileCommand}" />
+    </StackPanel>
+</UserControl>

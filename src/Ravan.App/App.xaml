@@ -1,0 +1,83 @@
+<Application x:Class="Ravan.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/ObsidianXStyles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVis" />
+
+            <!-- RAVAN CLASSIC NOIR & ROYAL GOLD PALETTE (Strictly Black, Warm Ivory & 18K Gold) -->
+            <SolidColorBrush x:Key="BgPrimaryBrush" Color="#080706" />
+            <SolidColorBrush x:Key="BgSecondaryBrush" Color="#0E0D0B" />
+            <SolidColorBrush x:Key="CardSurfaceBrush" Color="#13110E" />
+            <SolidColorBrush x:Key="HoverSurfaceBrush" Color="#1D1912" />
+            <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="AccentSecondaryBrush" Color="#F0D57B" />
+            <SolidColorBrush x:Key="SuccessBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="WarningBrush" Color="#E6B84C" />
+            <SolidColorBrush x:Key="CriticalBrush" Color="#C94A4A" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F5EFE2" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9E937E" />
+            <SolidColorBrush x:Key="BorderDefaultBrush" Color="#2C2518" />
+
+            <SolidColorBrush x:Key="BgBrush" Color="#080706" />
+            <LinearGradientBrush x:Key="WindowCanvasBrush" StartPoint="0,0" EndPoint="0,1">
+                <GradientStop Color="#0A0907" Offset="0" />
+                <GradientStop Color="#050504" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="TitleBarBrush" Color="#0B0A08" />
+            <SolidColorBrush x:Key="SidebarBrush" Color="#0E0D0B" />
+            <SolidColorBrush x:Key="CardBrush" Color="#13110E" />
+            <SolidColorBrush x:Key="CardElevatedBrush" Color="#1B1812" />
+            <SolidColorBrush x:Key="BentoCardBrush" Color="#13110E" />
+            <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#0E0D0B" />
+            <SolidColorBrush x:Key="GaugeTrackBrush" Color="#231E14" />
+            <SolidColorBrush x:Key="BorderSubtleBrush" Color="#2C2518" />
+            <SolidColorBrush x:Key="BorderGlowBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="AccentHoverBrush" Color="#E6C65A" />
+            <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#EAD07A" Offset="0" />
+                <GradientStop Color="#C59B27" Offset="0.55" />
+                <GradientStop Color="#9E7918" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="AccentHoverGradientBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#F6DF8E" Offset="0" />
+                <GradientStop Color="#D4AF37" Offset="0.55" />
+                <GradientStop Color="#B38B20" Offset="1" />
+            </LinearGradientBrush>
+            <LinearGradientBrush x:Key="HeroBorderBrush" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="#EAD07A" Offset="0" />
+                <GradientStop Color="#7A5D1A" Offset="1" />
+            </LinearGradientBrush>
+            <SolidColorBrush x:Key="AccentCyanBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="AccentVioletBrush" Color="#E8CB72" />
+            <SolidColorBrush x:Key="SuccessSubtleBrush" Color="#1E190D" />
+            <SolidColorBrush x:Key="WarningSubtleBrush" Color="#241C0B" />
+            <SolidColorBrush x:Key="SecondaryBtnBgBrush" Color="#161410" />
+            <SolidColorBrush x:Key="SecondaryBtnHoverBrush" Color="#221D14" />
+            <SolidColorBrush x:Key="GridRowBrush" Color="#0E0D0B" />
+            <SolidColorBrush x:Key="GridAltRowBrush" Color="#13110E" />
+            <SolidColorBrush x:Key="GridHoverBrush" Color="#1F1A12" />
+            <SolidColorBrush x:Key="InputBgBrush" Color="#0A0907" />
+            <SolidColorBrush x:Key="DangerTextBrush" Color="#D96B6B" />
+            <SolidColorBrush x:Key="DangerBorderBrush" Color="#6E2D2D" />
+            <SolidColorBrush x:Key="DangerBgBrush" Color="#1F0E0E" />
+            <SolidColorBrush x:Key="ScrollThumbBrush" Color="#332B1A" />
+            <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#594927" />
+            <SolidColorBrush x:Key="ToggleOffTrackBrush" Color="#241F15" />
+            <SolidColorBrush x:Key="ModalOverlayBrush" Color="#CC050403" />
+            <SolidColorBrush x:Key="SkeletonBrush" Color="#1D1912" />
+
+            <!-- Monochromatic Gold & Bronze Telemetry Chart Brushes -->
+            <SolidColorBrush x:Key="CpuLineBrush" Color="#D4AF37" />
+            <SolidColorBrush x:Key="CpuFillBrush" Color="#26D4AF37" />
+            <SolidColorBrush x:Key="RamLineBrush" Color="#F0D57B" />
+            <SolidColorBrush x:Key="RamFillBrush" Color="#22F0D57B" />
+            <SolidColorBrush x:Key="CommitLineBrush" Color="#9E7B28" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

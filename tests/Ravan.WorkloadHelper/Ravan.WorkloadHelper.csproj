@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Ravan.WorkloadHelper</RootNamespace>
+    <AssemblyName>Ravan.WorkloadHelper</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Ravan.Core\Ravan.Core.csproj" />
+  </ItemGroup>
+</Project>

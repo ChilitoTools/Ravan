@@ -1,0 +1,183 @@
+<UserControl x:Class="Ravan.App.Components.CustomTitleBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:comp="clr-namespace:Ravan.App.Components">
+    <Border Height="48"
+            Background="{DynamicResource TitleBarBrush}"
+            BorderBrush="{DynamicResource BorderDefaultBrush}"
+            BorderThickness="0,0,0,1"
+            Padding="18,0">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Classic Black & 18K Gold Crest -->
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="28"
+                        Height="28"
+                        CornerRadius="14"
+                        Background="#14110B"
+                        BorderBrush="{DynamicResource AccentGradientBrush}"
+                        BorderThickness="1.4"
+                        Margin="0,0,10,0">
+                    <Path Data="M 12,3 L 15,9 L 21,12 L 15,15 L 12,21 L 9,15 L 3,12 L 9,9 Z"
+                          Fill="{DynamicResource AccentGradientBrush}"
+                          Stretch="Uniform"
+                          Margin="5.5" />
+                </Border>
+                <TextBlock Text="{Binding Ui[BrandName]}"
+                           FontFamily="{DynamicResource UiFontFamily}"
+                           FontSize="15"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource AccentSecondaryBrush}" />
+                <TextBlock Text=" · "
+                           FontSize="13"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource BorderDefaultBrush}"
+                           Margin="4,0" />
+                <TextBlock Text="{Binding Ui[AppSubtitle]}"
+                           FontSize="11.8"
+                           FontWeight="Medium"
+                           VerticalAlignment="Center"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="0,0,14,0" />
+
+                <comp:StatusIndicator Label="{Binding SamplingCadenceText}"
+                                      IndicatorBrush="{DynamicResource AccentPrimaryBrush}" />
+            </StackPanel>
+
+            <!-- Minimal Centered Search & Command Trigger -->
+            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Grid Width="210" Height="28" Margin="0,0,6,0">
+                    <TextBox Height="28"
+                             WindowChrome.IsHitTestVisibleInChrome="True"
+                             Style="{StaticResource LtrTextBoxStyle}"
+                             FontSize="11.5"
+                             Padding="8,2"
+                             Text="{Binding GlobalSearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="Quick search processes (jump to Process Manager)" />
+                    <TextBlock Text="Search process…"
+                               IsHitTestVisible="False"
+                               VerticalAlignment="Center"
+                               Margin="10,0"
+                               FontSize="11.2"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Opacity="0.68">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding GlobalSearchQuery}" Value="">
+                                        <Setter Property="Visibility" Value="Visible" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+                <Button WindowChrome.IsHitTestVisibleInChrome="True"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Padding="10,4"
+                        Height="28"
+                        Command="{Binding OpenCommandPaletteCommand}"
+                        ToolTip="Open Command Palette (Ctrl+K)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⌘ Command" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AccentSecondaryBrush}" Margin="0,0,6,0" />
+                        <TextBlock Text="Ctrl+K" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="9.5" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+
+            <!-- Language, Theme, Notifications & Window Controls -->
+            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button WindowChrome.IsHitTestVisibleInChrome="True"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Padding="9,4"
+                        Margin="0,0,6,0"
+                        Command="{Binding ToggleNotificationDrawerCommand}"
+                        ToolTip="Notification Center">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="M 12,3 A 5,5 0 0 0 7,8 V 13 L 5,16 H 19 L 17,13 V 8 A 5,5 0 0 0 12,3 Z M 10,18 A 2,2 0 0 0 14,18"
+                              Stroke="{DynamicResource AccentPrimaryBrush}"
+                              StrokeThickness="1.5"
+                              Width="13"
+                              Height="13"
+                              Stretch="Uniform" />
+                        <TextBlock Text="{Binding NotificationCount}"
+                                   Style="{StaticResource TelemetryMonoTextStyle}"
+                                   FontSize="10.5"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentSecondaryBrush}"
+                                   Margin="5,0,0,0" />
+                    </StackPanel>
+                </Button>
+
+                <Button Content="{Binding Ui[LangToggleButton]}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        WindowChrome.IsHitTestVisibleInChrome="True"
+                        Padding="11,4.5"
+                        FontSize="11.4"
+                        Margin="0,0,6,0"
+                        ToolTip="Switch language (Ctrl+L)"
+                        Command="{Binding ToggleLanguageCommand}" />
+
+                <Button Content="{Binding ThemeToggleButtonText}"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        WindowChrome.IsHitTestVisibleInChrome="True"
+                        Padding="11,4.5"
+                        FontSize="11.4"
+                        Margin="0,0,10,0"
+                        ToolTip="Switch theme (Ctrl+T)"
+                        Command="{Binding ToggleThemeCommand}" />
+
+                <Button Style="{StaticResource ChromeCaptionButtonStyle}"
+                        Click="OnTrayClick"
+                        ToolTip="Hide to System Tray">
+                    <Path Data="M 1,3 L 5,7 L 9,3"
+                          Width="10" Height="10"
+                          Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.4"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" />
+                </Button>
+                <Button Style="{StaticResource ChromeCaptionButtonStyle}"
+                        Click="OnMinClick"
+                        ToolTip="Minimize">
+                    <Path Data="M 1,5 L 9,5"
+                          Width="10" Height="10"
+                          Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.4"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+                </Button>
+                <Button Style="{StaticResource ChromeCaptionButtonStyle}"
+                        Click="OnMaxClick"
+                        ToolTip="Maximize / Restore">
+                    <Path Data="M 1.5,1.5 L 8.5,1.5 L 8.5,8.5 L 1.5,8.5 Z"
+                          Width="9.5" Height="9.5"
+                          Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.35" />
+                </Button>
+                <Button Style="{StaticResource ChromeCaptionButtonStyle}"
+                        Click="OnCloseClick"
+                        ToolTip="Close">
+                    <Path Data="M 1.5,1.5 L 8.5,8.5 M 8.5,1.5 L 1.5,8.5"
+                          Width="9.5" Height="9.5"
+                          Stretch="Uniform"
+                          Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                          StrokeThickness="1.4"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round" />
+                </Button>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

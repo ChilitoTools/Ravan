@@ -1,0 +1,102 @@
+<UserControl x:Class="Ravan.App.Views.NetworkSettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:comp="clr-namespace:Ravan.App.Components"
+             xmlns:controls="clr-namespace:Ravan.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <!-- Top Network Activity Strip -->
+            <UniformGrid Columns="3" Margin="0,0,0,12">
+                <comp:MetricCard Label="NETWORK THROUGHPUT" ValueText="{Binding NetworkThroughputText}" Subtitle="Live active IPv4 RX/TX rates" AccentBrush="{DynamicResource AccentPrimaryBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="LIVE PING LATENCY" ValueText="{Binding PingTestResultText, FallbackValue='Ready'}" Subtitle="Target: 1.1.1.1 Cloudflare ICMP" AccentBrush="{DynamicResource SuccessBrush}" Margin="0,0,10,0" />
+                <comp:MetricCard Label="TELEMETRY CADENCE" ValueText="{Binding SamplingCadenceText}" Subtitle="Adaptive UI pause when minimized" AccentBrush="{DynamicResource AccentSecondaryBrush}" />
+            </UniformGrid>
+
+            <!-- Network Throughput Chart + Adapter Controls -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.2*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="NETWORK OPTIMIZATION, DNS &amp; TCP STACK" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <WrapPanel Margin="0,0,0,8">
+                            <ComboBox Width="250" ItemsSource="{Binding DnsPresetChoices}" SelectedItem="{Binding SelectedDnsPreset}" DisplayMemberPath="LabelEn" Margin="0,2,8,2" />
+                            <Button Content="Apply DNS &amp; Nagle Off" Style="{StaticResource PrimaryButtonStyle}" Padding="11,6" Command="{Binding ApplyNetworkTweaksCommand}" Margin="0,2,6,2" />
+                            <Button Content="Restore DNS" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Command="{Binding RestoreNetworkTweaksCommand}" Margin="0,2,6,2" />
+                            <Button Content="Ping 1.1.1.1" Style="{StaticResource SecondaryButtonStyle}" Padding="10,6" Command="{Binding RunPingTestCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <WrapPanel Margin="0,0,0,10">
+                            <Button Content="Apply TCP Stack (RSC=Off, ECN=Off, RSS=On)" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding ApplyAdvancedTcpStackCommand}" Margin="0,2,8,2" />
+                            <Button Content="Restore TCP Stack" Style="{StaticResource SecondaryButtonStyle}" Padding="10,5.5" Command="{Binding RestoreAdvancedTcpStackCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                        <DataGrid ItemsSource="{Binding ActiveNetworkAdapters}" AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column" MaxHeight="140" BorderThickness="1">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Adapter" Binding="{Binding Name}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="135" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="70" />
+                                <DataGridTextColumn Header="Description" Binding="{Binding Description}" ElementStyle="{StaticResource LtrCellTextStyle}" Width="*" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="THROUGHPUT ACTIVITY SCALE (0–10 MB/s)" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <controls:TelemetryChart Height="140" FlowDirection="LeftToRight" Values="{Binding NetThroughputSeries}" LineBrush="{StaticResource CpuLineBrush}" FillBrush="{StaticResource CpuFillBrush}" />
+                        <TextBlock Text="{Binding NetworkThroughputText}" Style="{StaticResource TelemetryMonoTextStyle}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,8,0,0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- OBSIDIAN X Settings Panel + Quick Repairs + Diagnostics Export -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.15*" />
+                    <ColumnDefinition Width="12" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Interface Preferences (Persisted) -->
+                <Border Grid.Column="0" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="STUDIO INTERFACE PREFERENCES &amp; ACCESSIBILITY" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,10" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Classic Noir &amp; Gold Dark Theme (Toggle off for Warm Ivory Light)" IsChecked="{Binding IsDarkTheme}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Reduced Motion Accessibility (Disable UI transition animations)" IsChecked="{Binding ReducedMotionEnabled}" />
+                        <CheckBox Style="{StaticResource FluentToggleStyle}" Content="Compact Layout Density (Tighter cards and table row spacing)" IsChecked="{Binding CompactLayoutMode}" />
+
+                        <Grid Margin="0,10,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Monitoring Refresh Interval (ms):" VerticalAlignment="Center" FontSize="12" />
+                            <ComboBox Grid.Column="1" Width="110" FlowDirection="LeftToRight" ItemsSource="{Binding RefreshIntervalChoices}" SelectedItem="{Binding MonitoringRefreshIntervalMs}" />
+                        </Grid>
+
+                        <WrapPanel>
+                            <Button Content="Reset Interface Preferences" Style="{StaticResource DangerButtonStyle}" Padding="11,6" Command="{Binding ResetInterfacePreferencesCommand}" Margin="0,2,8,2" />
+                            <Button Content="{Binding Ui[ExportCsv]}" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Command="{Binding ExportSnapshotCsvCommand}" Margin="0,2,8,2" />
+                            <Button Content="{Binding Ui[ExportTimelineCsv]}" Style="{StaticResource SecondaryButtonStyle}" Padding="11,6" Command="{Binding ExportTimelineCsvCommand}" Margin="0,2,0,2" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- System Health & Quick Repairs -->
+                <Border Grid.Column="2" Style="{StaticResource ObsidianCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="SYSTEM HEALTH &amp; QUICK REPAIRS" Style="{StaticResource CaptionLabelStyle}" FontWeight="Bold" Margin="0,0,0,8" />
+                        <Button Content="🌐 Flush DNS + Reset ARP &amp; Winsock" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Command="{Binding QuickRepairCommand}" CommandParameter="flush_network" />
+                        <Button Content="🩺 Windows Image Health Check (DISM /CheckHealth)" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Command="{Binding QuickRepairCommand}" CommandParameter="dism_check" />
+                        <Button Content="🔄 Restart Windows Explorer &amp; Taskbar" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Command="{Binding QuickRepairCommand}" CommandParameter="restart_explorer" />
+                        <Button Content="🎮 Launch DirectX Diagnostics (dxdiag)" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch" Margin="0,0,0,8" Command="{Binding QuickRepairCommand}" CommandParameter="launch_dxdiag" />
+                        <Button Content="📊 Launch Resource Monitor (resmon)" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Stretch" Command="{Binding QuickRepairCommand}" CommandParameter="launch_resmon" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
