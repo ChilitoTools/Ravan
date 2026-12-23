@@ -391,7 +391,7 @@ public sealed class Phase5InterfaceAndExportTests
                         Assert.True(vm.IsAboutSupportPage);
                         SaveSnap(win, Path.Combine(visOut, "obx_v5_fa_about_support.png"));
                         vm.CopyGitHubUrlCommand.Execute(null);
-                        Assert.Contains("https://github.com/Ehsanrad098/Ravan", Clipboard.GetText());
+                        Assert.Contains("https://github.com/ChilitoTools/Ravan", Clipboard.GetText());
 
                         vm.ActivePageIndex = 0;
 

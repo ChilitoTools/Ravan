@@ -190,7 +190,7 @@ Ravan is designed to keep Windows 10 and 11 fast, responsive, and stable without
 CREATOR & LEAD DEVELOPER ⇒ سازنده و توسعه‌دهنده
 OFFICIAL OPEN-SOURCE REPOSITORY ⇒ مخزن رسمی و متن‌باز گیت‌هاب
 🌐 Open GitHub Repository ⇒ 🌐 مشاهده مخزن گیت‌هاب
-👤 Creator Profile (@Ehsanrad098) ⇒ 👤 پروفایل سازنده (@Ehsanrad098)
+👤 Creator Profile (@ChilitoTools) ⇒ 👤 پروفایل سازنده (@ChilitoTools)
 📦 Latest Releases & Downloads ⇒ 📦 آخرین نسخه و دانلود مستقیم
 ⭐ SUPPORT US & HELP RAVAN GROW ⇒ ⭐ حمایت از ما و همراهی در رشد پروژه
 Ravan is 100% free, open-source, offline-safe, and completely ad-free. If Ravan helped speed up your PC or made Windows smoother, giving a Star on GitHub and sharing it with your friends is the greatest support for future updates and new features. ⇒ برنامه «روان» کاملاً رایگان، متن‌باز، بدون نیاز به اینترنت و بدون هیچ‌گونه تبلیغات است. اگر روان به افزایش سرعت یا پایداری سیستم شما کمک کرد، دادن ستاره (Star) در گیت‌هاب و معرفی آن به دوستانتان بهترین و ارزشمندترین حمایت برای ادامه توسعه و افزودن قابلیت‌های جدید است.

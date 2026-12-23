@@ -56,10 +56,10 @@ public sealed class PerCoreBarRow : ObservableObject
 
 public sealed partial class MainViewModel
 {
-    public const string OfficialGitHubRepoUrl = "https://github.com/Ehsanrad098/Ravan";
-    public const string OfficialCreatorUrl = "https://github.com/Ehsanrad098";
-    public const string OfficialReleasesUrl = "https://github.com/Ehsanrad098/Ravan/releases";
-    public const string OfficialIssuesUrl = "https://github.com/Ehsanrad098/Ravan/issues";
+    public const string OfficialGitHubRepoUrl = "https://github.com/ChilitoTools/Ravan";
+    public const string OfficialCreatorUrl = "https://github.com/ChilitoTools";
+    public const string OfficialReleasesUrl = "https://github.com/ChilitoTools/Ravan/releases";
+    public const string OfficialIssuesUrl = "https://github.com/ChilitoTools/Ravan/issues";
 
     private readonly ExtendedHardwareTelemetryReader _extendedReader = new();
     private readonly BoundedRingBuffer<double> _netDownHistory = new(ChartHistoryCapacity);
@@ -455,8 +455,8 @@ public sealed partial class MainViewModel
         CopyShareInviteCommand = new RelayCommand(() =>
         {
             var inviteText = T(
-                "Check out Ravan — a free, open-source Windows 10/11 portable optimizer with zero SSD strain & Smart App Shield:\nhttps://github.com/Ehsanrad098/Ravan/releases/latest",
-                "نرم‌افزار رایگان و متن‌باز روان (بهینه‌ساز کلاسیک و پایدار ویندوز ۱۰/۱۱ بدون فشار روی SSD و با محافظ هوشمند برنامه‌های باز):\nhttps://github.com/Ehsanrad098/Ravan/releases/latest");
+                "Check out Ravan — a free, open-source Windows 10/11 portable optimizer with zero SSD strain & Smart App Shield:\nhttps://github.com/ChilitoTools/Ravan/releases/latest",
+                "نرم‌افزار رایگان و متن‌باز روان (بهینه‌ساز کلاسیک و پایدار ویندوز ۱۰/۱۱ بدون فشار روی SSD و با محافظ هوشمند برنامه‌های باز):\nhttps://github.com/ChilitoTools/Ravan/releases/latest");
             TryCopyTextToClipboard(inviteText,
                 T("Share Invite Copied!", "لینک دانلود و متن معرفی کپی شد!"),
                 T("Paste and share the download link with your friends.", "لینک دانلود و متن معرفی برنامه در کلیپ‌بورد کپی شد — برای دوستانتان بفرستید."));

@@ -5,11 +5,11 @@
 **بهینه‌ساز کلاسیک، فوق‌سبک و پایدار ویندوز ۱۰ و ۱۱ (نسخه ۶۴ بیتی قابل‌حمل)**  
 *Classic Matte Black & 18K Gold Windows 10/11 x64 Performance Monitor & Reversible Optimizer*
 
-[![Download Latest Release](https://img.shields.io/badge/Download-Ravan.exe%20(Portable)-D4AF37?style=for-the-badge&logo=windows)](https://github.com/Ehsanrad098/Ravan/releases/latest)
+[![Download Latest Release](https://img.shields.io/badge/Download-Ravan.exe%20(Portable)-D4AF37?style=for-the-badge&logo=windows)](https://github.com/ChilitoTools/Ravan/releases/latest)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0%20LTS-13110E?style=for-the-badge&logo=dotnet)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-D4AF37?style=for-the-badge)](LICENSE)
 
-[**دانلود مستقیم نسخه تک‌فایلی `Ravan.exe`**](https://github.com/Ehsanrad098/Ravan/releases/latest) · [**گزارش مشکل / پیشنهاد**](https://github.com/Ehsanrad098/Ravan/issues) · [**حمایت از ما (⭐ Star)**](https://github.com/Ehsanrad098/Ravan)
+[**دانلود مستقیم نسخه تک‌فایلی `Ravan.exe`**](https://github.com/ChilitoTools/Ravan/releases/latest) · [**گزارش مشکل / پیشنهاد**](https://github.com/ChilitoTools/Ravan/issues) · [**حمایت از ما (⭐ Star)**](https://github.com/ChilitoTools/Ravan)
 
 </div>
 
@@ -86,8 +86,8 @@ dotnet publish src\Ravan.App\Ravan.App.csproj -c Release -r win-x64 `
 
 If you find Ravan helpful, please consider giving this repository a **⭐ Star on GitHub** and sharing it with friends!
 
-- **سازنده / Creator:** Ehsan Rad ([@Ehsanrad098](https://github.com/Ehsanrad098))
-- **مخزن رسمی / Repository:** [github.com/Ehsanrad098/Ravan](https://github.com/Ehsanrad098/Ravan)
+- **سازنده / Creator:** Ehsan Rad ([@ChilitoTools](https://github.com/ChilitoTools))
+- **مخزن رسمی / Repository:** [github.com/ChilitoTools/Ravan](https://github.com/ChilitoTools/Ravan)
 - **مجوز انتشار / License:** [MIT License](LICENSE)
 
 ---
